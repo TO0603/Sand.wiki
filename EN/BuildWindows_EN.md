@@ -10,7 +10,7 @@
     </p>
 1. From Individual components, select the following:
     - Windows 11 SDK
-    - C++ ATL for latest v143 build tools (x86 & x64)
+    - C++ ATL for latest v143 build tools (x86 and x64)
     - C++ CMake tools for Windows
     <p align="center">
         <img src="img/BuildWindows/02.png" width="80%">
@@ -55,13 +55,13 @@
 
 1. Configure Qt Creator
     1. Open Qt Creator
-    1. Edit(E) -> Preferences
+    1. Edit (E) -> Preferences
         <p align="center">
             <img src="img/BuildWindows/16.png" width="80%">
         </p>
     1. Select Kits
     1. Select **Desktop Qt 6.2.4 MSVC2019**
-    1. Confirm that the compiler in use is the one from **MSVC2022**
+    1. Confirm that the compiler in use is from **MSVC2022**
         <p align="center">
             <img src="img/BuildWindows/17.png" width="80%">
         </p>
@@ -70,6 +70,7 @@
 ```
 git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 ```
+
 
 
 # Install PBVR Dependencies
@@ -120,14 +121,14 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
                     └── glew32s.lib
         ```
     1. Using OpenXR (Optional for client only)
-        - Only if you want to use OpenXR on the client to display the visualization screen on an HMD.
+        - Only if you want to use OpenXR on the client to display the visualization on an HMD.
         1. SteamVR
             1. [Download](https://store.steampowered.com/app/250820/SteamVR/)
             1. Launch SteamVR and select Settings from the menu
                 <p align="left">
                     <img src="img/BuildWindows/06.png" width="20%">
                 </p>
-            1. In OpenXR, change the setting so that **SteamVR** is set as the OpenXR runtime
+            1. In OpenXR, set **SteamVR** as the OpenXR runtime
                 <p align="left">
                     <img src="img/BuildWindows/07.png" width="50%">
                 </p>
@@ -153,7 +154,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
                 xcopy "..\..\*.cpp" .
                 xcopy "..\..\backends\imgui_impl_opengl3*" .
                 ```
-                If the directory structure looks like the following, it is OK:
+                The following directory structure is expected:
                 ```
                 <BASE_DIR>
                 └─lib
@@ -183,7 +184,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
             1. Add environment variable
                 | Variable Name | Value |
                 |--------|-----|
-                | KVS_IMGUI_DIR   | Path\To\imgui |
+                | KVS_IMGUI_DIR | Path\To\imgui |
         
         1. OpenXR-SDK
             1. Clone
@@ -202,13 +203,13 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
                 cd ..
                 mkdir bin
                 mkdir lib
-                xcopy  "build\src\loader\Release\openxr_loader.dll" bin
-                xcopy  "build\src\loader\Release\openxr_loader.lib" lib
+                xcopy "build\src\loader\Release\openxr_loader.dll" bin
+                xcopy "build\src\loader\Release\openxr_loader.lib" lib
                 ```
             1. Add environment variable
                 | Variable Name | Value |
                 |--------|-----|
-                | KVS_OPENXR_DIR | Path\To\OpenXR-SDK |            
+                | KVS_OPENXR_DIR | Path\To\OpenXR-SDK |
 
 1. Add environment variables
     | Variable Name | Value |
@@ -248,7 +249,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
 
 ## uWebSockets (Required)
-1. Install uWebSockets dependencies
+1. Install dependencies
     ```
     git clone https://github.com/microsoft/vcpkg.git
     cd vcpkg
@@ -281,28 +282,35 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
         <p align="center">
             <img src="img/BuildWindows/12.png" width="80%">
         </p>
-    1. Confirm that it runs successfully
-        <p align="center">
-            <img src="img/BuildWindows/13.png" width="80%">
-        </p>
-    
+    1. Confirm execution
+
     - Build with OpenXR
-        1. Edit CS-IS-PBVR\Client\SETTINGS.pri as follows (line 136)
+        1. Edit CS-IS-PBVR\Client\SETTINGS.pri (line 136)
             ```
             DEFINES += OPENXR_SCREEN # option
             ```
         1. qmake
         1. Build
         1. Run
-    
+
 # Build Server
 1. Open CS-IS-PBVR/Server/pbvr_server.sln in Visual Studio 2022
 1. Switch to Release
     <p align="center">
         <img src="img/BuildWindows/14.png" width="80%">
     </p>
+1. Enable OpenMP (Recommended)
+    1. Right-click FunctionParser, pbvr_server, and VizModule → Properties
+    <p align="center">
+        <img src="img/BuildWindows/18.png" width="80%">
+    </p>
+    1. C/C++ → Language → OpenMP Support → Yes (/openmp)
+    <p align="center">
+        <img src="img/BuildWindows/19.png" width="80%">
+    </p>
+
 1. Build the solution
     <p align="center">
         <img src="img/BuildWindows/15.png" width="80%">
     </p>
-1. Confirm that it can run with Ctrl + F5
+1. Confirm execution with Ctrl + F5

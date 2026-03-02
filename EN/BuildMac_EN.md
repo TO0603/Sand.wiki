@@ -56,6 +56,7 @@ xcode-select --install
 git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 ```
 
+
 # Install PBVR Dependencies
 ## ASSIMP (Optional)
 1. [Download](https://github.com/assimp/assimp/releases/tag/v5.0.0)
@@ -65,7 +66,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     cmake -DCMAKE_OSX_ARCHITECTURES="arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET="14.4" -DCMAKE_BUILD_TYPE=Release -DASSIMP_BUILD_ZLIB=on -DBUILD_SHARED_LIBS=off CMakeLists.txt
     make -j$(nproc)
     ```
-    - If the following error appears
+    - If the following error occurs
         ```
         CMake Error at CMakeLists.txt:39 (CMAKE_MINIMUM_REQUIRED):
         Compatibility with CMake < 3.5 has been removed from CMake.
@@ -153,11 +154,11 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
     source ~/.zshrc
     ```
-
 ## openmp (Recommended)
 ```
 brew install libomp
 ```
+
 
 # Build Client
 - Build with Qt Creator
@@ -184,6 +185,45 @@ brew install libomp
         </p>
 
 # Build Server
+* About pbvr.conf  
+In pbvr.conf, you can enable features and specify the compilation environment by modifying variable values.  
+This file allows you to switch the build target (filter, server, converter, etc.) and select the compiler and parallelization settings.
+
+    | Variable | Value | Description |
+    |----------|--------|------------|
+    | PBVR_MACHINE | string | Compilation setting file under arch/ |
+    | PBVR_MAKE_FILTER | 0 or 1 | Enable / disable filter support |
+    | PBVR_MAKE_SERVER | 0 or 1 | Enable / disable server support |
+    | PBVR_MAKE_KVSML_CONVERTER | 0 or 1 | Enable / disable KVSML converter support |
+    | PBVR_SUPPORT_VTK | 0 or 1 | Enable / disable VTK support (filter only) |
+
+---
+
+* About PBVR_MACHINE  
+The variable `PBVR_MACHINE` specifies a Makefile configuration file located under the `arch/` directory according to the compilation environment.  
+Select the appropriate file depending on the compiler (gcc / Intel, etc.) and parallelization method (sequential / OpenMP / MPI+OpenMP).
+
+    | File Name | Description |
+    |------------|------------|
+    | Makefile_machine_aquarius_mpi_omp | MPI+OpenMP build settings for Aquarius environment |
+    | Makefile_machine_fujitsu | Sequential build settings using Fujitsu compiler |
+    | Makefile_machine_fujitsu_mpi_omp | MPI+OpenMP build settings using Fujitsu compiler |
+    | Makefile_machine_fujitsu_omp | OpenMP build settings using Fujitsu compiler |
+    | Makefile_machine_gcc | Sequential build settings using gcc |
+    | Makefile_machine_gcc_mpi_omp | MPI+OpenMP build settings using gcc |
+    | Makefile_machine_gcc_omp | OpenMP build settings using gcc |
+    | Makefile_machine_gcc_test | Test build settings using gcc |
+    | Makefile_machine_intel | Sequential build settings using Intel compiler |
+    | Makefile_machine_intel_mpi_omp | MPI+OpenMP build settings using Intel compiler |
+    | Makefile_machine_intel_omp | OpenMP build settings using Intel compiler |
+    | Makefile_machine_mac_gcc | Sequential build settings using gcc on macOS |
+    | Makefile_machine_mac_gcc_omp | OpenMP build settings using gcc on macOS |
+    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings on Miyabi (C compiler) |
+    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings on Miyabi (GNU compiler) |
+    | Makefile_machine_s86 | Sequential build settings on s86 environment |
+    | Makefile_machine_s86_mpi_omp | MPI+OpenMP build settings on s86 environment |
+    | Makefile_machine_s86_omp | OpenMP build settings on s86 environment |
+
 1. Edit CS-IS-PBVR/Server/pbvr.conf (Example)
     ```
     PBVR_MACHINE=Makefile_machine_mac_gcc_omp

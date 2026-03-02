@@ -14,6 +14,7 @@ The client application may crash when executed on Linux, so please disable the s
 sudo apt install build-essential
 ```
 
+
 # Install Qt 6.2.4
 1. [Download](https://www.qt.io/ja-jp/download-open-source)
 
@@ -55,6 +56,7 @@ sudo apt install build-essential
 ```
 git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 ```
+
 
 # Install PBVR Dependencies
 ## ASSIMP (Optional)
@@ -122,7 +124,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
 
 ## uWebSockets (Required)
-1. Install uWebSockets dependencies
+1. Install dependencies
     ```
     sudo apt install libssl-dev
     sudo apt install zlib1g-dev
@@ -165,10 +167,7 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
         <p align="center">
             <img src="img/BuildLinux/06.png" width="80%">
         </p>
-    1. Confirm that it runs successfully
-        <p align="center">
-            <img src="img/BuildLinux/07.png" width="80%">
-        </p>
+    1. Confirm execution
 
 - Build from Command Line
     ```
@@ -180,6 +179,45 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
 
 # Build Server
+* About pbvr.conf  
+In pbvr.conf, you can enable features and specify the compilation environment by modifying variable values.  
+This file allows you to switch the build target (filter, server, converter, etc.) and select the compiler and parallelization settings.
+
+    | Variable | Value | Description |
+    |----------|--------|------------|
+    | PBVR_MACHINE | string | Compilation setting file under arch/ |
+    | PBVR_MAKE_FILTER | 0 or 1 | Enable / disable filter support |
+    | PBVR_MAKE_SERVER | 0 or 1 | Enable / disable server support |
+    | PBVR_MAKE_KVSML_CONVERTER | 0 or 1 | Enable / disable KVSML converter support |
+    | PBVR_SUPPORT_VTK | 0 or 1 | Enable / disable VTK support (filter only) |
+
+---
+
+* About PBVR_MACHINE  
+The variable `PBVR_MACHINE` specifies a Makefile configuration file located under the `arch/` directory according to the compilation environment.  
+Select the appropriate file depending on the compiler (gcc / Intel, etc.) and parallelization method (sequential / OpenMP / MPI+OpenMP).
+
+    | File Name | Description |
+    |------------|------------|
+    | Makefile_machine_aquarius_mpi_omp | MPI+OpenMP build settings for Aquarius environment |
+    | Makefile_machine_fujitsu | Sequential build settings using Fujitsu compiler |
+    | Makefile_machine_fujitsu_mpi_omp | MPI+OpenMP build settings using Fujitsu compiler |
+    | Makefile_machine_fujitsu_omp | OpenMP build settings using Fujitsu compiler |
+    | Makefile_machine_gcc | Sequential build settings using gcc |
+    | Makefile_machine_gcc_mpi_omp | MPI+OpenMP build settings using gcc |
+    | Makefile_machine_gcc_omp | OpenMP build settings using gcc |
+    | Makefile_machine_gcc_test | Test build settings using gcc |
+    | Makefile_machine_intel | Sequential build settings using Intel compiler |
+    | Makefile_machine_intel_mpi_omp | MPI+OpenMP build settings using Intel compiler |
+    | Makefile_machine_intel_omp | OpenMP build settings using Intel compiler |
+    | Makefile_machine_mac_gcc | Sequential build settings using gcc on macOS |
+    | Makefile_machine_mac_gcc_omp | OpenMP build settings using gcc on macOS |
+    | Makefile_machine_miyabi_c_mpi_omp | MPI+OpenMP build settings on Miyabi (C compiler) |
+    | Makefile_machine_miyabi_g_mpi_omp | MPI+OpenMP build settings on Miyabi (GNU compiler) |
+    | Makefile_machine_s86 | Sequential build settings on s86 environment |
+    | Makefile_machine_s86_mpi_omp | MPI+OpenMP build settings on s86 environment |
+    | Makefile_machine_s86_omp | OpenMP build settings on s86 environment |
+
 1. Edit CS-IS-PBVR/Server/pbvr.conf (Example)
     ```
     PBVR_MACHINE=Makefile_machine_gcc_omp
