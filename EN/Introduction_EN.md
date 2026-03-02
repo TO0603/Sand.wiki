@@ -7,7 +7,7 @@ By utilizing an optimized and distributed PBVR framework, it enables high-speed 
 
 This application is developed at the Center for Computational Science & e-Systems (CCSE), Japan Atomic Energy Agency (JAEA).
 
-PBVR generates volume-rendered images by converting volume data into compressed visualization particles and projecting them onto the screen. The framework configuration of CS-IS-PBVR is shown in the figure below.  
+PBVR generates volume-rendered images by converting volume data into compressed visualization particles and projecting them onto the screen. The framework configuration of CS-IS-PBVR is shown in the figure below.
 
 In CS-PBVR, particle generation and particle projection are divided between a remote server and the user's local PC. Remote visualization is achieved by transmitting visualization particles between them. Visualization parameters specified by the user, such as color and opacity, are also transmitted, enabling interactive data exploration.
 
@@ -38,7 +38,7 @@ The server program supports the following data formats:
     <img src="img/Introduction/02.png" width="80%">
 </p>
 
-The server program also supports KVSML format, an XML-based proprietary visualization data format. By using the KVSML Converter (a program independent from PBVR), the above data formats can be converted into KVSML format.
+The server program also supports the KVSML format, an XML-based proprietary visualization data format. By using the KVSML Converter (a program independent of PBVR), the above data formats can be converted into KVSML format.
 
 Since the KVSML Converter supports parallel reading using MPI, it enables efficient loading of large-scale datasets on supercomputers and other large computing systems. In addition, a filter program is provided to spatially partition large-scale volume data and output it in KVSML format for parallel processing on storage systems.
 
@@ -68,6 +68,15 @@ The following formats are supported:
 ---
 
 # Source Code Structure
+
+<!-- FIXME: Please confirm whether the source code structure below is correct (original text preserved for reference). -->
+<!--
+The source code of the CS/IS-PBVR GUI application running on the user PC is stored in the QTPBVR directory.  
+The CS-PBVR server program is stored in the CS_server directory.  
+The KVSML Converter is stored in the kvsml_converter directory.  
+The IS-PBVR particle generation program and the In-Situ control program are stored in the IS_DaemonAndSampler directory.  
+Hereafter, the In-Situ control program is referred to simply as the daemon.
+-->
 
 The source code of the CS-IS-PBVR GUI application running on the user PC is located in the `Client/` directory.  
 The CS-IS-PBVR server program is located in the `Server/` directory.  
@@ -133,8 +142,6 @@ Environment setup and build instructions for each OS:
 # System Requirements
 
 CS-IS-PBVR is developed in C++, using OpenGL for rendering, the KVS visualization library for visualization processing, and Qt for the GUI. It runs cross-platform on Windows, Mac, and Linux, and is available on the SGI8600 supercomputer owned by JAEA.
-
-The verified environments are listed below.
 
 | Platform | OS | Compiler | Client | CS Server | KVSML Converter | IS Daemon | IS Particle Gen |
 |----------|----------------|----------------------------|--------|-----------|----------------|-----------|----------------|
