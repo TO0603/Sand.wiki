@@ -1,1 +1,2 @@
-Welcome to the Sand wiki!
+[English](Introduction_EN)/[日本語](Introduction_JP)
+

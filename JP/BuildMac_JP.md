@@ -1,0 +1,213 @@
+# PBVRビルドガイド(Mac)
+
+# コンパイラのインストール(必須)
+```
+xcode-select --install
+```
+<p align="center">
+    <img src="imgMac/01.png" width="70%">
+</p>
+
+# Homebrewのインストール
+1. [ダウンロード](https://brew.sh/ja/)
+1. ~/.zshrcに追記
+    ```
+    export PATH=/opt/homebrew/bin:$PATH
+    ```
+1. 環境変数の適用
+    ```
+    source ~/.zshrc
+    ```
+
+# Qt 6.2.4のインストール
+1. [ダウンロード](https://www.qt.io/ja-jp/download-open-source)
+
+1. Archiveのチェックを有効にする
+    <p align="center">
+        <img src="imgMac/02.png" width="80%">
+    </p>
+
+1. コンポーネントを選択する
+    - Qt
+        - Qt 6.2.4
+            - macOS
+            - Qt Debug Information Files
+            - Additional Libraries
+                - Qt WebSockets
+        - Build Tools
+            - CMake X.X.X
+            - Ninja X.X.X
+    - Qt Creator
+        - Qt Creator X.X.X
+        - Debug Symbols
+        - Plugin Development
+1. インストール
+1. ~/.zshrcに追記
+    ```
+    export PATH=/Path/To/Qt/6.2.4/macos/bin:$PATH
+    ```
+1. 環境変数の適用
+    ```
+    source ~/.zshrc
+    ```
+
+# PBVRソースコードのクローン
+```
+git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
+```
+
+# PBVR依存ライブラリのインストール
+## ASSIMP(任意)
+1. [ダウンロード](https://github.com/assimp/assimp/releases/tag/v5.0.0)
+1. ビルド
+    ```
+    cd assimp-5.0.0
+    cmake -DCMAKE_OSX_ARCHITECTURES="arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET="14.4" -DCMAKE_BUILD_TYPE=Release -DASSIMP_BUILD_ZLIB=on -DBUILD_SHARED_LIBS=off CMakeLists.txt
+    make -j$(nproc)
+    ```
+    - 下記のエラーが出た場合
+        ```
+        CMake Error at CMakeLists.txt:39 (CMAKE_MINIMUM_REQUIRED):
+        Compatibility with CMake < 3.5 has been removed from CMake.
+
+        Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+        to tell CMake that the project requires at least <min> but has been updated
+        to work with policies introduced by <max> or earlier.
+
+        Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+        ```
+        - 以下のコマンドを実行し再ビルド
+            ```
+            find . -name CMakeLists.txt -type f \
+            -exec sed -i '' -E \
+            's/cmake_minimum_required[[:space:]]*\([[:space:]]*VERSION[[:space:]]*[0-9.]+[[:space:]]*\)/cmake_minimum_required(VERSION 3.5)/I' \
+            {} +
+            ```
+1. ~/.zshrcに追記
+    ```
+    export KVS_ASSIMP_DIR=/Path/To/assimp-5.0.0
+    ```
+1. 環境変数の適用
+    ```
+    source ~/.zshrc
+    ```
+
+## KVS(必須)
+1. ~/.zshrcに追記
+    ```
+    export KVS_DIR=/Path/To/KVS/install
+    export PATH=$KVS_DIR/bin:$PATH
+    ```
+1. 環境変数の適用
+    ```
+    source ~/.zshrc
+    ```
+1. CS-IS-PBVR/KVS/kvs.confの編集
+    ```
+    KVS_ENABLE_OPENGL                = 1
+    KVS_ENABLE_GLU                   = 1
+    KVS_ENABLE_GLEW                  = 0
+    KVS_ENABLE_OPENMP                = 0
+    KVS_ENABLE_DEPRECATED            = 0
+    KVS_SUPPORT_CUDA                 = 0
+    KVS_SUPPORT_GLUT                 = 1
+    KVS_SUPPORT_GLFW                 = 0
+    KVS_SUPPORT_FFMPEG               = 0
+    KVS_SUPPORT_OPENCV               = 0
+    KVS_SUPPORT_QT                   = 1
+    KVS_SUPPORT_OPENXR               = 0
+    KVS_SUPPORT_PYTHON               = 0
+    KVS_SUPPORT_MPI                  = 0
+    KVS_SUPPORT_EGL                  = 0
+    KVS_SUPPORT_OSMESA               = 0
+    KVS_SUPPORT_EXTENDED_FILE_FORMAT = 0
+    ```
+1. ビルド
+    ```
+    cd CS-IS-PBVR/KVS
+    make -j$(nproc)
+    make install
+    ```
+
+## uWebSockets(必須)
+1. uWebSocketsの依存ライブラリのインストール
+    ```
+    brew install openssl@3
+    brew install zlib
+    ```
+1. クローン
+    ```
+    git clone https://github.com/uNetworking/uWebSockets.git
+    ```
+1. ビルド
+    ```
+    cd uWebSockets
+    git submodule update --init --recursive
+    OPENSSL_ROOT_DIR=$(brew --prefix openssl) CFLAGS="-I$(brew --prefix openssl)/include" LDFLAGS="-L$(brew --prefix openssl)/lib" WITH_OPENSSL=1 make -j8
+    ```
+1. ~/.zshrcに追記
+    ```
+    export KVS_UWS_DIR=/Path/To/uWebSockets
+    ```
+1. 環境変数の適用
+    ```
+    source ~/.zshrc
+    ```
+## openmp(推奨)
+```
+brew install libomp
+```
+
+# クライアントのビルド
+- Qt Creatorでのビルド
+    1. CS-IS-PBVR/Client/pbvr_client.proをQt Creatorで開く
+    1. ビルド設定をreleaseに変更する
+        <p align="center">
+            <img src="imgMac/03.png" width="80%">
+        </p>
+    1. 環境変数を設定する
+        <p align="center">
+            <img src="imgmac/04.png" width="80%">
+        </p>
+    1. qmake
+        <p align="center">
+            <img src="imgMac/05.png" width="80%">
+        </p>
+    1. ビルド
+        <p align="center">
+            <img src="imgMac/06.png" width="80%">
+        </p>
+    1. 実行可能か確認する
+        <p align="center">
+            <img src="imgMac/07.png" width="80%">
+        </p>
+    
+# サーバのビルド
+1. CS-IS-PBVR/Server/pbvr.confの編集(例)
+    ```
+    PBVR_MACHINE=Makefile_machine_mac_gcc_omp
+    PBVR_MAKE_FILTER=0
+    PBVR_MAKE_SERVER=1
+    PBVR_MAKE_KVSML_COMVERTER=0
+    PBVR_SUPPORT_VTK=0
+    ```
+
+1. VizModule,FunctionParserのビルド
+    ```
+    cd CS-IS-PBVR/Server/VizModule
+    make clean && make -j$(nproc)
+    cd ../FunctionParser
+    make clean && make -j$(nproc)
+    ```
+
+1. サーバプログラムのビルド
+    ```
+    cd CS-IS-PBVR/Server
+    make clean && make -j$(nproc)
+    ```
+
+# InSituLibのビルド(CS-IS-PBVR/Server/Exampleビルド時必須)
+```
+cd CS-IS-PBVR/Server/InSituLib
+make clean && make -j$(nproc)
+```
