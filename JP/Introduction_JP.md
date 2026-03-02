@@ -36,13 +36,13 @@ CS-IS-PBVRのクライアントプログラムはテクスチャ付きポリゴ�
 
 # Wikiの構成
 ## バイナリのインストール
-- [配布バイナリのインストール方法](https://google.com)
+- [配布バイナリのインストール方法](JP/Binary_JP)
 
 ## ソースコードからのビルド
 各OSごとの環境構築およびビルド方法：
-- [Windows](../build/buildWindows.md)
-- [Mac](../build/buildMac.md)
-- [Linux](../build/buildLinux.md)
+- [Windows](JP/BuildWindows_JP)
+- [Mac](JP/BuildMac_JP)
+- [Linux](JP/BuildLinux_JP)
 
 ## 各種プログラム
 - クライアントプログラムの詳細・起動方法（CS-IS-PBVR）  
