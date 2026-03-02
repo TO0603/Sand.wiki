@@ -1,23 +1,29 @@
-# クライアント
-クライアントは遠隔地PCとユーザPCで通信して可視化を分散処理するクライアント サーバモード(以降、クラサバモードと表記)と生成済みの粒子データを表示するスタンドアロンモードで動作する。  
-クラサバモードでは、サーバの可視化結果として送信される粒子データを受信し、OpenGLを用いて描画する。  
-また、サーバがボリュームレンダリングを行う際の可視化パラメータを入力しサーバへ送信する。  
-クライアントとサーバ間のデータの送受信は任意のポート番号によるソケット通信で行う、スタンドアロンモードではサーバがバッチモードで出力した粒子データファイルを読み込んで表示する。
-サーバ起動方法は[サーバ](https://www.google.com)、遠隔地PCとユーザPCの通信方法は[チュートリアル](https://www.google.com)に記載する。
+# Client
+The client communicates between a remote PC and the user’s PC to perform distributed visualization processing.  
+It operates in Client-Server mode (hereafter referred to as client-server mode) and in Standalone mode for displaying pre-generated particle data.  
 
-## クライアントのGUI
-起動後のクライアント可視化結果を表示するだけでなく、可視化パラメータを対話的に制御できるGUIを提供する。  
-各UIについては以下を参照すること。
-- [MainWindow](MainWindow.md)
-- [Preference](Preference.md)
-- [Communication](Communication.md)
-- [AnimationControl](AnimationControl.md)
-- [GlyphEditor](GlyphEditor.md)
-- [ObjectEditor](ObjectEditor.md)
-- [PlotOverLineEditor](PlotOverLineEditor.md)
-- [PlotOverTimeEditor](PlotOverTimeEditor.md)
-- [PointSizeControl](PointSizeControl.md)
-- [RepetitionLevelControl](RepetitionLevelControl.md)
-- [ShadingControl](ShadingControl.md)
-- [TransferFunctionEditor](TransferFunctionEditor.md)
-- [VolumeTransform](VolumeTransform.md)
+In client-server mode, the client receives particle data sent as visualization results from the server and renders them using OpenGL.  
+It also allows users to input visualization parameters for volume rendering on the server and sends them to the server.  
+Data transmission between the client and server is performed via socket communication using an arbitrary port number.  
+
+In standalone mode, the client reads and displays particle data files output by the server in batch mode.  
+
+For information on how to start the server, see [Server](https://www.google.com).  
+For communication setup between the remote PC and the user PC, see [Tutorial](https://www.google.com).
+
+## Client GUI
+After startup, the client not only displays visualization results but also provides a GUI for interactively controlling visualization parameters.  
+Refer to the following for details on each UI:
+- [MainWindow](MainWindow_EN)
+- [Preference](Preference_EN)
+- [Communication](Communication_EN)
+- [AnimationControl](AnimationControl_EN)
+- [GlyphEditor](GlyphEditor_EN)
+- [ObjectEditor](ObjectEditor_EN)
+- [PlotOverLineEditor](PlotOverLineEditor_EN)
+- [PlotOverTimeEditor](PlotOverTimeEditor_EN)
+- [PointSizeControl](PointSizeControl_EN)
+- [RepetitionLevelControl](RepetitionLevelControl_EN)
+- [ShadingControl](ShadingControl_EN)
+- [TransferFunctionEditor](TransferFunctionEditor_EN)
+- [VolumeTransform](VolumeTransform_EN)
