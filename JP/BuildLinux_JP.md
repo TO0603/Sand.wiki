@@ -180,6 +180,43 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     ```
     
 # サーバのビルド
+* pbvr.conf の設定について  
+pbvr.conf では、各種変数の入力値を変更することで、インストール時に有効化する機能やコンパイル環境を指定する。本ファイルにより、ビルド対象（フィルタ、サーバ、コンバータなど）および使用するコンパイラ・並列化設定を切り替えることができる。
+
+    | 変数 | 入力値 | 説明 |
+    |------|--------|------|
+    | PBVR_MACHINE | 文字列 | arch/ 配下のコンパイル設定ファイル |
+    | PBVR_MAKE_FILTER | 0 or 1 | フィルタのサポートの有無 |
+    | PBVR_MAKE_SERVER | 0 or 1 | サーバのサポートの有無 |
+    | PBVR_MAKE_KVSML_CONVERTER | 0 or 1 | KVSMLコンバータのサポートの有無 |
+    | PBVR_SUPPORT_VTK | 0 or 1 | VTKサポートの有無（フィルタのみ） |
+
+---
+
+* PBVR_MACHINE の設定について  
+変数 `PBVR_MACHINE` では、コンパイル環境に応じて `arch/` ディレクトリ配下に格納されている Makefile の設定ファイルを指定する。使用するコンパイラ（gcc / Intel など）や並列化方式（逐次 / OpenMP / MPI+OpenMP）に応じて適切なファイルを選択する。
+
+    | ファイル名 | 説明 |
+    |------------|------|
+    | Makefile_machine_aquarius_mpi_omp | Aquarius環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_fujitsu | Fujitsuコンパイラによる逐次版コンパイルの設定 |
+    | Makefile_machine_fujitsu_mpi_omp | FujitsuコンパイラによるMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_fujitsu_omp | FujitsuコンパイラによるOpenMP版コンパイルの設定 |
+    | Makefile_machine_gcc | gccによる逐次版コンパイルの設定 |
+    | Makefile_machine_gcc_mpi_omp | gccによるMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_gcc_omp | gccによるOpenMP版コンパイルの設定 |
+    | Makefile_machine_gcc_test | gccによるテスト用コンパイル設定 |
+    | Makefile_machine_intel | Intelコンパイラによる逐次版コンパイルの設定 |
+    | Makefile_machine_intel_mpi_omp | IntelコンパイラによるMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_intel_omp | IntelコンパイラによるOpenMP版コンパイルの設定 |
+    | Makefile_machine_mac_gcc | macOS環境におけるgccによる逐次版コンパイルの設定 |
+    | Makefile_machine_mac_gcc_omp | macOS環境におけるgccによるOpenMP版コンパイルの設定 |
+    | Makefile_machine_miyabi_c_mpi_omp | Miyabi環境（Cコンパイラ使用）でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_miyabi_g_mpi_omp | Miyabi環境（GNUコンパイラ使用）でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_s86 | s86環境での逐次版コンパイルの設定 |
+    | Makefile_machine_s86_mpi_omp | s86環境でのMPI+OpenMP版コンパイルの設定 |
+    | Makefile_machine_s86_omp | s86環境でのOpenMP版コンパイルの設定 |
+
 1. CS-IS-PBVR/Server/pbvr.confの編集(例)
     ```
     PBVR_MACHINE=Makefile_machine_gcc_omp
