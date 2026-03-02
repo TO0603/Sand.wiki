@@ -40,9 +40,9 @@ CS-IS-PBVRのクライアントプログラムはテクスチャ付きポリゴ�
 
 ## ソースコードからのビルド
 各OSごとの環境構築およびビルド方法：
-- [Windows](JP/BuildWindows_JP)
-- [Mac](JP/BuildMac_JP)
-- [Linux](JP/BuildLinux_JP)
+- [Windows](BuildWindows_JP)
+- [Mac](BuildMac_JP)
+- [Linux](BuildLinux_JP)
 
 ## 各種プログラム
 - クライアントプログラムの詳細・起動方法（CS-IS-PBVR）  
