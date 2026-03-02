@@ -1,3 +1,4 @@
+- [Home](Home)
 ## EN(unimplemented)
 - [Introduction](Introduction_EN)
 - [Binary](Binary_EN)
