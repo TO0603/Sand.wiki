@@ -6,7 +6,7 @@ Linuxでクライアントアプリケーションを実行するとクラッシ
 1. アクセシビリティを開く
 1. Screen Reader を無効にする
 <p align="center">
-    <img src="imgLinux/08.png" width="80%">
+    <img src="img/BuildLinux/08.png" width="80%">
 </p>
 
 # コンパイラのインストール(必須)
@@ -19,7 +19,7 @@ sudo apt install build-essential
 
 1. Archiveのチェックを有効にする
     <p align="center">
-        <img src="imgLinux/01.png" width="80%">
+        <img src="img/BuildLinux/01.png" width="80%">
     </p>
 
 1. コンポーネントを選択する
@@ -38,7 +38,7 @@ sudo apt install build-essential
         - Plugin Development
 
     <p align="center">
-        <img src="imgLinux/02.png" width="80%">
+        <img src="img/BuildLinux/02.png" width="80%">
     </p>
 
 1. インストール
@@ -151,23 +151,23 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     1. CS-IS-PBVR/Client/pbvr_client.proをQt Creatorで開く
     1. ビルド設定をreleaseに変更する
         <p align="center">
-            <img src="imgLinux/03.png" width="80%">
+            <img src="img/BuildLinux/03.png" width="80%">
         </p>
     1. 環境変数が設定されていることを確認する
         <p align="center">
-            <img src="imgLinux/04.png" width="80%">
+            <img src="img/BuildLinux/04.png" width="80%">
         </p>
     1. qmake
         <p align="center">
-            <img src="imgLinux/05.png" width="80%">
+            <img src="img/BuildLinux/05.png" width="80%">
         </p>
     1. ビルド
         <p align="center">
-            <img src="imgLinux/06.png" width="80%">
+            <img src="img/BuildLinux/06.png" width="80%">
         </p>
     1. 実行可能か確認する
         <p align="center">
-            <img src="imgLinux/07.png" width="80%">
+            <img src="img/BuildLinux/07.png" width="80%">
         </p>
 
 - コマンドラインでのビルド

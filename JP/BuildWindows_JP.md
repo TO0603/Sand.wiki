@@ -5,17 +5,17 @@
 
 1. ワークロードからC++によるデスクトップ開発を選択する
     <p align="center">
-        <img src="imgWindows/01.png" width="80%">
+        <img src="img/BuildWindows/01.png" width="80%">
     </p>
 1. 個別のコンポーネントから以下を選択する
     - Windows 11 SDK
     - 最新のv143ビルドツール用C++ ATL(x86およびx64)
     - Windows用C++ CMakeツール
     <p align="center">
-        <img src="imgWindows/02.png" width="80%">
+        <img src="img/BuildWindows/02.png" width="80%">
     </p>
     <p align="center">
-        <img src="imgWindows/03.png" width="80%">
+        <img src="img/BuildWindows/03.png" width="80%">
     </p>    
 
 # Qt 6.2.4のインストール
@@ -23,7 +23,7 @@
 
 1. Archiveのチェックを有効にする
     <p align="center">
-        <img src="imgWindows/04.png" width="80%">
+        <img src="img/BuildWindows/04.png" width="80%">
     </p>
 
 1. コンポーネントを選択する
@@ -43,7 +43,7 @@
         - Plugin Development
 
     <p align="center">
-        <img src="imgWindows/05.png" width="80%">
+        <img src="img/BuildWindows/05.png" width="80%">
     </p>
 
 1. インストール
@@ -56,13 +56,13 @@
     1. Qt Creatorを開く
     1. 編集(E)->Preferences
         <p align="center">
-            <img src="imgWindows/16.png" width="80%">
+            <img src="img/BuildWindows/16.png" width="80%">
         </p>
     1. キットを選択
     1. Desktop Qt 6.2.4 MSVC2019を選択
     1. 使用しているコンパイラがMSVC2022のものが選択されていることを確認する
         <p align="center">
-            <img src="imgWindows/17.png" width="80%">
+            <img src="img/BuildWindows/17.png" width="80%">
         </p>
 
 # PBVRソースコードのクローン
@@ -123,15 +123,15 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
             1. [ダウンロード](https://store.steampowered.com/app/250820/SteamVR/)
             1. SteamVRを起動しメニューから設定を選択
                 <p align="left">
-                    <img src="imgWindows/06.png" width="20%">
+                    <img src="img/BuildWindows/06.png" width="20%">
                 </p>
             1. OpenXRからSTEAMVRをOPENXRランタイムとして設定に変更する
                 <p align="left">
-                    <img src="imgWindows/07.png" width="50%">
+                    <img src="img/BuildWindows/07.png" width="50%">
                 </p>
             1. 現在のOpenXRランタイムがSteamVRになっていることを確認する
                 <p align="left">
-                    <img src="imgWindows/08.png" width="50%">
+                    <img src="img/BuildWindows/08.png" width="50%">
                 </p>
 
         1. imgui
@@ -265,23 +265,23 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     1. CS-IS-PBVR/Client/pbvr_client.proをQt Creatorで開く
     1. ビルド設定をreleaseに変更する
         <p align="center">
-            <img src="imgWindows/09.png" width="80%">
+            <img src="img/BuildWindows/09.png" width="80%">
         </p>
     1. 環境変数が設定されていることを確認する
         <p align="center">
-            <img src="imgWindows/10.png" width="80%">
+            <img src="img/BuildWindows/10.png" width="80%">
         </p>
     1. qmake
         <p align="center">
-            <img src="imgWindows/11.png" width="80%">
+            <img src="img/BuildWindows/11.png" width="80%">
         </p>
     1. ビルド
         <p align="center">
-            <img src="imgWindows/12.png" width="80%">
+            <img src="img/BuildWindows/12.png" width="80%">
         </p>
     1. 実行可能か確認する
         <p align="center">
-            <img src="imgWindows/13.png" width="80%">
+            <img src="img/BuildWindows/13.png" width="80%">
         </p>
     
     - OpenXRでのビルド
@@ -297,10 +297,10 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
 1. CS-IS-PBVR/Server/pbvr_server.slnをVisual Studio 2022で開く
 1. Releaseに変更する
     <p align="center">
-        <img src="imgWindows/14.png" width="80%">
+        <img src="img/BuildWindows/14.png" width="80%">
     </p>
 1. ソリューションのビルドを行う
     <p align="center">
-        <img src="imgWindows/15.png" width="80%">
+        <img src="img/BuildWindows/15.png" width="80%">
     </p>
 1. Ctrl + F5で実行可能であることを確認する
