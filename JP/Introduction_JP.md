@@ -36,7 +36,7 @@ CS-IS-PBVRのクライアントプログラムはテクスチャ付きポリゴ�
 
 # Wikiの構成
 ## バイナリのインストール
-- [配布バイナリのインストール方法](JP/Binary_JP)
+- [配布バイナリのインストール方法](Binary_JP)
 
 ## ソースコードからのビルド
 各OSごとの環境構築およびビルド方法：
@@ -46,20 +46,20 @@ CS-IS-PBVRのクライアントプログラムはテクスチャ付きポリゴ�
 
 ## 各種プログラム
 - クライアントプログラムの詳細・起動方法（CS-IS-PBVR）  
-  [クライアント](../client/Client.md)  
-  ├ [MainWindow](../client/MainWindow.md)  
-  ├ [Preference](../client/Preference.md)  
-  ├ [Communication](../client/Communication.md)  
-  ├ [AnimationControl](../client/AnimationControl.md)  
-  ├ [GlyphEditor](../client/GlyphEditor.md)  
-  ├ [ObjectEditor](../client/ObjectEditor.md)  
-  ├ [PlotOverLineEditor](../client/PlotOverLineEditor.md)  
-  ├ [PlotOverTimeEditor](../client/PlotOverTimeEditor.md)  
-  ├ [PointSizeControl](../client/PointSizeControl.md)  
-  ├ [RepetitionLevelControl](../client/RepetitionLevelControl.md)  
-  ├ [ShadingControl](../client/ShadingControl.md)  
-  ├ [TransferFunctionEditor](../client/TransferFunctionEditor.md)  
-  └ [VolumeTransform](../client/VolumeTransform.md)
+  [クライアント](Client_JP)  
+  ├ [MainWindow](MainWindow_JP)  
+  ├ [Preference](Preference_JP)  
+  ├ [Communication](Communication_JP)  
+  ├ [AnimationControl](AnimationControl_JP)  
+  ├ [GlyphEditor](GlyphEditor_JP)  
+  ├ [ObjectEditor](ObjectEditor_JP)  
+  ├ [PlotOverLineEditor](PlotOverLineEditor_JP)  
+  ├ [PlotOverTimeEditor](PlotOverTimeEditor_JP)  
+  ├ [PointSizeControl](PointSizeControl_JP)  
+  ├ [RepetitionLevelControl](RepetitionLevelControl_JP)  
+  ├ [ShadingControl](ShadingControl_JP)  
+  ├ [TransferFunctionEditor](TransferFunctionEditor_JP)  
+  └ [VolumeTransform](VolumeTransform_JP)
 
 - サーバプログラムの詳細・起動方法  
   [サーバ](https://google.com)
