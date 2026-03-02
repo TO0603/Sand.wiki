@@ -299,6 +299,16 @@ git clone git@github.com:CCSEPBVR/CS-IS-PBVR.git
     <p align="center">
         <img src="img/BuildWindows/14.png" width="80%">
     </p>
+1. OpenMPを有効にする(推奨)
+    1. FunctionParser, pbvr_server, VizModuleを右クリックしてプロパティを開く
+    <p align="center">
+        <img src="img/BuildWindows/16.png" width="80%">
+    </p>
+    1. C/C++ -> 言語からOpenMPのサポートを はい(/openmp)にする
+    <p align="center">
+        <img src="img/BuildWindows/17.png" width="80%">
+    </p>
+
 1. ソリューションのビルドを行う
     <p align="center">
         <img src="img/BuildWindows/15.png" width="80%">
