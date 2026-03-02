@@ -5,7 +5,7 @@
 xcode-select --install
 ```
 <p align="center">
-    <img src="imgMac/01.png" width="70%">
+    <img src="img/BuildMac/01.png" width="70%">
 </p>
 
 # Homebrewのインストール
@@ -24,7 +24,7 @@ xcode-select --install
 
 1. Archiveのチェックを有効にする
     <p align="center">
-        <img src="imgMac/02.png" width="80%">
+        <img src="img/BuildMac/02.png" width="80%">
     </p>
 
 1. コンポーネントを選択する
@@ -163,23 +163,23 @@ brew install libomp
     1. CS-IS-PBVR/Client/pbvr_client.proをQt Creatorで開く
     1. ビルド設定をreleaseに変更する
         <p align="center">
-            <img src="imgMac/03.png" width="80%">
+            <img src="img/BuildMac/03.png" width="80%">
         </p>
     1. 環境変数を設定する
         <p align="center">
-            <img src="imgmac/04.png" width="80%">
+            <img src="img/BuildMac/04.png" width="80%">
         </p>
     1. qmake
         <p align="center">
-            <img src="imgMac/05.png" width="80%">
+            <img src="img/BuildMac/05.png" width="80%">
         </p>
     1. ビルド
         <p align="center">
-            <img src="imgMac/06.png" width="80%">
+            <img src="img/BuildMac/06.png" width="80%">
         </p>
     1. 実行可能か確認する
         <p align="center">
-            <img src="imgMac/07.png" width="80%">
+            <img src="img/BuildMac/07.png" width="80%">
         </p>
     
 # サーバのビルド
