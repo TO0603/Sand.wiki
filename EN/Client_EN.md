@@ -8,8 +8,8 @@ Data transmission between the client and server is performed via socket communic
 
 In standalone mode, the client reads and displays particle data files output by the server in batch mode.  
 
-For information on how to start the server, see [Server](https://www.google.com).  
-For communication setup between the remote PC and the user PC, see [Tutorial](https://www.google.com).
+For information on how to start the server, see [Server](Server_EN).  
+For communication setup between the remote PC and the user PC, see [Tutorial](Tutorial_EN).
 
 ## Client GUI
 After startup, the client not only displays visualization results but also provides a GUI for interactively controlling visualization parameters.  
