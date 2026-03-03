@@ -260,7 +260,7 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
         <img src="img/Tutorial2/09.png" width="80%">
         <br>
     </p>
-    
+
     | Type | Function |
     |------|----------|
     | Color Function Synthesizer | C1 |
@@ -270,5 +270,19 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
     |----------|------|----------|-----------|-----------|
     | Color Map | C1 | f(q1) | -0.05 | 0.05 |
     | Opacity Map | O2 | f(q2) | 0.0 | 1.0 |
+
+1. ObjectEditorの`...`ボタンを押し、先ほど作成した粒子を選択する。  
+    ※ ファイルダイアログでhoge`.kvsml`ファイルを選択しApplyしてください。
+    <p align="center">
+        <img src="img/Tutorial2/15.png" width="80%">
+        <br>
+    </p>
+1. ObjectEditorの'Apply`ボタンを押す。
+1. 時系列を更新する。
+1. 粒子が合成されて表示されることを確認する。
+    <p align="center">
+        <img src="img/Tutorial2/16.png" width="80%">
+        <br>
+    </p>
 
 
