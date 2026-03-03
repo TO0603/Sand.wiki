@@ -135,3 +135,88 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
         <br>
         <em>時系列更新後</em>
     </p>
+
+### 伝達関数の設計
+2変数の構造格子ボリュームデータであるgt5d.fldに対してPBVRの高度な伝達関数設計機能を適用した可視化事例を紹介する。
+
+#### 単変量のボリュームレンダリング
+伝達関数を下図のように設計して変数q1の概要を確認する。  
+この例では、伝達関数パネルの左側の色の設計と右側の不透明度の設計の両方にq1を使用して単変量のボリュームレンダリングを行っている。
+<p align="center">
+    <img src="img/Tutorial2/08.png" width="80%">
+    <br>
+</p>
+
+| Type | Function |
+|------|----------|
+| Color Function Synthesizer | C1 |
+| Opacity Function Synthesizer | O1 |
+
+| Category | Item | Function | Range Min | Range Max |
+|----------|------|----------|-----------|-----------|
+| Color Map | C1 | f(q1) | -0.05 | 0.05 |
+| Opacity Map | O1 | f(q1) | -0.05 | 0.05 |
+
+#### 多変量のボリュームレンダリング
+変量q1と変量q2を合成する多変量のボリュームレンダリングの事例を示す。  
+この例では、色の設計に変量q1を使用し、不透明度の設計に変量q2を使用している。  
+不透明度の伝達関数では、変量q2のトーラス状の等値面2枚を抽出し、そこで変量q1の変化を色で示している。
+<p align="center">
+    <img src="img/Tutorial2/09.png" width="80%">
+    <br>
+</p>
+
+| Type | Function |
+|------|----------|
+| Color Function Synthesizer | C1 |
+| Opacity Function Synthesizer | O2 |
+
+| Category | Item | Function | Range Min | Range Max |
+|----------|------|----------|-----------|-----------|
+| Color Map | C1 | f(q1) | -0.05 | 0.05 |
+| Opacity Map | O2 | f(q2) | 0.0 | 1.0 |
+
+#### 断面表示
+多変量ボリュームレンダリングの応用例として断面表示例を示す。  
+この例では、不透明度の設計に座標を使用している。PBVRでは伝達関数の設計に任意の関数を利用可能であり、この例ではX^2+Z^2=constという円筒形を抽出して、そこでの変量q1の変化を示している｡
+<p align="center">
+    <img src="img/Tutorial2/10.png" width="80%">
+    <br>
+</p>
+
+| Type | Function |
+|------|----------|
+| Color Function Synthesizer | C1 |
+| Opacity Function Synthesizer | O3 |
+
+| Category | Item | Function | Range Min | Range Max |
+|----------|------|----------|-----------|-----------|
+| Color Map | C1 | f(q1) | -0.05 | 0.05 |
+| Opacity Map | O3 | f(sqrt(X^2+Z^2)) | 180 | 380 |
+
+#### 伝達関数の合成
+PBVRにおける伝達関数の合成機能を説明する。以下の図では不透明度で座標Yを与え、Y>0の領域を透明につる伝達関数[O4]を定義し、伝達関数O4と先に定義した3つの伝達ン数、O1, O2, O3を(O1+O2)*O4+O3と合成することにより部分領域を抽出する可視化例を示している。  
+伝達関数の合成にあたり、C2とC3の色は(R, G, B)=(0, 0, 0)と設定し、C4の色は(R, G, B)=(1, 1, 1)と設定している。  
+これに上記合成式を適用すると、色の設計はC1で使用されているq1のレインボーによって定義される。  
+一方、不透明度の設計はO1とO2を合成したものにO4をかけてY<0の領域を抽出し、それとO3の円筒面を合成したものが定義される。  
+伝達関数による領域抽出機能は着目する等値面やボリュームレンダリングのみに適用できるので極めて自由度が高い。
+<p align="center">
+    <img src="img/Tutorial2/11.png" width="80%">
+    <br>
+</p>
+
+| Type | Function |
+|------|----------|
+| Color Synthesizer | (C1+C2)*C4+C3 |
+| Opacity Synthesizer | (O1+O2)*O4+O3 |
+
+| Category | Item | Function | Range Min | Range Max |
+|----------|------|----------|-----------|-----------|
+| Color Map | C1 | f(q1) | -0.05 | 0.05 |
+| Color Map | C2 | f(q1) | -0.05 | 0.05 |
+| Color Map | C3 | f(q1) | -0.05 | 0.05 |
+| Color Map | C4 | f(q1) | -0.05 | 0.05 |
+| Opacity Map | O1 | f(q1) | -0.05 | 0.05 |
+| Opacity Map | O2 | f(q2) | 0.0 | 1.0 |
+| Opacity Map | O3 | f(sqrt(X^2+Z^2)) | 180.0 | 380.0 |
+| Opacity Map | O4 | f(Y) | -109.0 | 109.0 |
