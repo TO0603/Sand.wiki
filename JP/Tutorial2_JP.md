@@ -220,3 +220,55 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
 | Opacity Map | O2 | f(q2) | 0.0 | 1.0 |
 | Opacity Map | O3 | f(sqrt(X^2+Z^2)) | 180.0 | 380.0 |
 | Opacity Map | O4 | f(Y) | -109.0 | 109.0 |
+
+### 粒子データの結合
+先で多次元伝達関数を用いたボリュームレンダリングの表示、等値面、断面の統合例を示したが、ObjectEditorパネルを用いても同様の複雑な可視化処理を実現できる。  
+以下に手順を示す。
+1. 保存したい粒子の伝達関数を設計する。(例)
+    <p align="center">
+        <img src="img/Tutorial2/08.png" width="80%">
+        <br>
+    </p>
+
+    | Type | Function |
+    |------|----------|
+    | Color Function Synthesizer | C1 |
+    | Opacity Function Synthesizer | O1 |
+
+    | Category | Item | Function | Range Min | Range Max |
+    |----------|------|----------|-----------|-----------|
+    | Color Map | C1 | f(q1) | -0.05 | 0.05 |
+    | Opacity Map | O1 | f(q1) | -0.05 | 0.05 |
+
+1. `Exportボタン`を押し粒子の保存先を選択する。
+    <p align="center">
+        <img src="img/Tutorial2/13.png" width="80%">
+        <br>
+    </p>
+
+1. 時系列を更新する  
+    ※ この時、`Current Time Step`が4になっている場合、`0`に戻してください。
+    <p align="center">
+        <img src="img/Tutorial2/14.png" width="80%">
+        <br>
+    </p>
+
+1. 指定した保存先に粒子が保存されていることを確認する。
+
+1. 合成を行いたい伝達関数を設計する。(例)
+    <p align="center">
+        <img src="img/Tutorial2/09.png" width="80%">
+        <br>
+    </p>
+    
+    | Type | Function |
+    |------|----------|
+    | Color Function Synthesizer | C1 |
+    | Opacity Function Synthesizer | O2 |
+
+    | Category | Item | Function | Range Min | Range Max |
+    |----------|------|----------|-----------|-----------|
+    | Color Map | C1 | f(q1) | -0.05 | 0.05 |
+    | Opacity Map | O2 | f(q2) | 0.0 | 1.0 |
+
+
