@@ -120,18 +120,18 @@ sample_data/fldに格納されているparam.txtを以下のように編集す�
     <p align="center">
         <img src="img/Tutorial2/05.png" width="80%">
         <br>
-        <em>起動直後</em>
+        <em>接続後</em>
     </p>
 1. ボリュームデータ(.pfi)と伝達関数ファイル(.tf/.tfe)を指定して初回導通を行う
 1. ObjectEditorのApplyを押す
     <p align="center">
         <img src="img/Tutorial2/06.png" width="80%">
         <br>
-        <em>起動直後</em>
+        <em>Apply押下後</em>
     </p>
 1. 時系列の更新を行う
     <p align="center">
         <img src="img/Tutorial2/07.png" width="80%">
         <br>
-        <em>起動直後</em>
+        <em>時系列更新後</em>
     </p>
