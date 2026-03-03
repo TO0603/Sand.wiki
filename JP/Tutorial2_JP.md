@@ -18,7 +18,7 @@
         machineA_term1> ./pbvr_client
         ```
     <p align="center">
-        <img src="img/Tutorial2/01.png" width="30%">
+        <img src="img/Tutorial2/01.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
@@ -33,7 +33,7 @@
         machineA_term2> ./pbvr_server
         ```
     <p align="center">
-        <img src="img/Tutorial2/02.png" width="30%">
+        <img src="img/Tutorial2/02.png" width="80%">
         <br>
         <em>起動直後</em>
     </p>
