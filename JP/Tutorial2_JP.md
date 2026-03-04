@@ -285,4 +285,54 @@ PBVRにおける伝達関数の合成機能を説明する。以下の図では�
         <br>
     </p>
 
+### 粒子データの結合
+SampleData_v3.6.0/VolumeData/spx/old/spx.inpと、その境界形状ポリゴンSampleData_v3.6.0/LocalObject/spx_00001.stlを使用した合成表示の例を示す。
+1. kvsml-converterでデータ変換を行う
+    ```
+    ./kvsml-converter ./spx/old/spx.inp ./spx/out
+    ```
+    <p align="center">
+        <img src="img/Tutorial2/17.png" width="80%">
+        <br>
+    </p>
+1. クライアントとサーバを起動
+1. クライアントとサーバを接続
+1. ボリュームデータ(.pfi)を指定して初回導通を行う
+1. ObjectEditorの`...`ボタンを押し、spx_00001.stlを選択する。  
+1. ObjectEditorのApplyを押す
+1. 時系列の更新を行う
+    <p align="center">
+        <img src="img/Tutorial2/18.png" width="80%">
+        <br>
+        <em>時系列更新後</em>
+    </p>
 
+### 点群データの可視化
+点群データとは3次元空間の物体表面を位置・色等の情報を持った点の集合で表現するデータである。  
+点群データを取得する方法はレーザスキャン、構造化光、フォトグラメトリが代表的で、用途に合わせて選択される。サンプルデータ公開ページからリンクしてある点群データの表示例を示す。
+1. クライアントとサーバを起動
+1. ObjectEditorの`...`ボタンを押し、hoge_00000`.las`または`.pts`を選択する。
+1. ObjectEditorのApplyを押す
+1. 時系列の更新を行う
+    <p align="center">
+        <img src="img/Tutorial2/19.png" width="80%">
+        <br>
+        <em>時系列更新後</em>
+    </p>
+    <p align="center">
+        <img src="img/Tutorial2/20.png" width="80%">
+        <br>
+        <em>時系列更新後</em>
+    </p>
+
+### グリフの可視化
+CCSEのWebページからダウンロードできる空気流体のサンプルデータを用いて、流速ベクトルを矢印グリフで可視化する例を示す。グリフパネルで、グリフの方向、大きさ、色に指定する変数を図のように選択する。グリフの配置方法も選択可能である。
+
+### プロットオーバーライン
+サンプルデータに含まれる非構造格子データspx.inpを用いて、任意の線分上のスカラー値をグラフで可視化する例を示す。Plot Over Lineパネルで図のように線分の端点を指定することで、線分上のスカラー値の分布をグラフで表示できる。
+    <p align="center">
+        <img src="img/Tutorial2/21.png" width="80%">
+    </p>
+
+### データ形式を拡張したサーバを使用した際のクライアントでのファイル指定方法
+WIP
